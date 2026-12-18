@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#080d25">
+  <meta name="description" content="A two-player arcade game. Pick a pair of festival friends, dodge the storm and save each other on a lantern-lit bridge.">
+  <title>Lantern Rain · Two players</title>
+  <link rel="icon" href="a/icon.2c6e99f53dff.png" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="a/icon-192.6204f2edeaef.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lantern Rain">
+  <link rel="stylesheet" href="a/game.120fc63e091c.css">
+</head>
+<body>
+  <main id="game" aria-label="Lantern Rain" aria-busy="true">
+    <p id="directions" class="sr">Two players on one keyboard. Press C to choose characters or Enter to play.
+      Use A and D or Left and Right to move, W or Up to jump, S or Down to crouch.
+      Enter pauses or resumes, H opens the guide from a menu, M toggles sound and F toggles full screen.</p>
+    <div id="quick" hidden>
+      <button type="button" id="quickScreen" hidden>Full screen</button>
+      <button type="button" id="quickPause" data-menu="Enter">Pause</button>
+      <button type="button" id="quickMute" data-menu="KeyM">Mute</button>
+    </div>
+    <div id="stage">
+      <canvas id="playfield" width="1600" height="900" tabindex="0" role="application"
+              aria-label="Lantern Rain" aria-describedby="directions"></canvas>
+      <div id="opening">
+        <img id="cover" src="a/title.70b586c2ee6a.webp" fetchpriority="high" alt="">
+        <img id="logo" src="a/logo.26819e183b4c.webp" fetchpriority="high" alt="Lantern Rain">
+        <div id="progress">
+          <div id="track"><i></i></div>
+          <span id="percent">Loading…</span>
+          <a id="reload" href="">Taking too long? Reload</a>
+        </div>
+      </div>
+      <button id="screen" hidden type="button" aria-keyshortcuts="f">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/>
+          <path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/>
+        </svg>
+        <kbd>F</kbd><span>Full screen</span>
+      </button>
+    </div>
+    <div id="pads" hidden></div>
+    <div id="pocket" hidden>
+      <div id="illustration"></div>
+      <div id="pocketMenu">
+        <div id="mark"></div>
+        <div id="duo" class="duo">2 players <i></i> 1 screen</div>
+        <div id="best" class="duo" hidden></div>
+        <button class="start" type="button" data-menu="Enter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L20 12 6 21Z"/></svg>
+          Start game
+        </button>
+        <button class="pick" type="button" data-menu="KeyC">
+          <canvas width="112" height="112" aria-hidden="true"></canvas>
+          <span>Choose characters<small>20 friends · 20 animals</small></span>
+          <canvas width="112" height="112" aria-hidden="true"></canvas>
+        </button>
+        <div class="extras">
+          <button type="button" data-menu="KeyH">How to play</button>
+          <i></i>
+          <button type="button" data-menu="KeyS">Sound</button>
+        </div>
+        <button id="pocketScreen" type="button" hidden>Full screen</button>
+      </div>
+    </div>
+    <section id="picker" hidden aria-labelledby="pickTitle">
+      <canvas id="pavilion" width="1280" height="720" aria-hidden="true"></canvas>
+      <div id="pickMenu">
+        <h1 id="pickTitle">Choose your team</h1>
+        <div id="pair">
+          <button type="button"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>P1</b> <strong></strong></span></button>
+          <button type="button"><canvas width="240" height="240" aria-hidden="true"></canvas><span><b>P2</b> <strong></strong></span></button>
+        </div>
+        <div id="categories">
+          <button type="button" aria-pressed="true">Festival friends</button>
+          <button type="button" aria-pressed="false">Animal pals</button>
+        </div>
+        <div id="faces"></div>
+        <p id="turn"></p>
+        <div id="pickActions">
+          <button type="button" data-menu="Escape">Back</button>
+          <button type="button" data-menu="Enter">Start game</button>
+        </div>
+      </div>
+    </section>
+    <div id="rotate" hidden>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="4" width="14" height="24" rx="3" transform="rotate(54 16 16)"/><path d="M2 12Q3 5 11 3L7 1M30 20Q29 27 21 29L25 31"/></svg>
+      Turn your screen sideways for two players
+    </div>
+    <div id="shade" hidden>
+      <div id="notice" role="status"></div>
+      <button type="button" id="retry" hidden>Try again</button>
+    </div>
+    <div id="live" role="status" aria-live="polite" class="sr"></div>
+    <noscript>Turn on JavaScript to play Lantern Rain.</noscript>
+  </main>
+  <script src="a/game.0b5bc207e086.js"></script>
+</body>
+</html>
